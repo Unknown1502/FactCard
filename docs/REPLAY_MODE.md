@@ -73,7 +73,7 @@ These fixtures are **not model output and were not measured**: tokens and timing
 
 Two real recordings of the Plausible Analytics snapshot exist only on the development machine; the first was extracted from the one real live run of 2026-12-14 (8 calls, 2 failed, PARTIAL, prompts never persisted) and the second recorded live on 2026-12-16 (10 calls, all 29 chunks, COMPLETE, prompts stored). They are listed here for the record, because the measurements elsewhere in these documents come from them.
 
-Recorded values for the first of them: 14,604 prompt
+Recorded values for the first of them: 14,604 prompt and 6,446 completion tokens over 6 successful calls, 2,597.6 s of model time (2,618 s wall-clock), CPU only (see [AI_DISCLOSURE.md](AI_DISCLOSURE.md)).
 
 Recorded values for the second (full) run: 29,487 prompt and 11,167 completion tokens, 6,386 s of model time (6,389 s wall-clock), same model and digest, CPU only. Because it stored the prompts, replay verified the SHA-256 of every prompt the pipeline built against the recording: all 10 matched. That check ran locally with the private file on 2026-12-16; the same mechanism is exercised in the repository by `test_complete_recording_replays_through_default_settings_and_reproduces_its_outcome` on the synthetic fixture.
 

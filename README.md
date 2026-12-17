@@ -13,7 +13,7 @@ Turn public competitor pages into a source-linked sales battlecard that a human 
 
 ## Contents
 
-[Why FactCard](#why-factcard) · [How it works](#how-it-works) · [Architecture](#architecture) · [The pipeline](#the-pipeline) · [Human approval gate](#human-approval-gate) · [Run lifecycle](#run-lifecycle) · [Evidence grades](#evidence-grades) · [Model boundary](#model-boundary-live-replay-recording) · [Quick start](#quick-start) · [Snapshot mode](#try-it-without-competitor-urls-snapshot-mode) · [Tests](#tests) · [Docs](#documentation) · [Layout](#repository-layout) · [Limits](#limits-worth-knowing)
+[Why FactCard](#why-factcard) · [How it works](#how-it-works) · [Evaluate in five minutes](#evaluate-it-in-five-minutes-no-model-no-cost) · [Challenge scope](#what-a-founder-challenge-does-and-does-not-do) · [Architecture](#architecture) · [The pipeline](#the-pipeline) · [Human approval gate](#human-approval-gate) · [Run lifecycle](#run-lifecycle) · [Evidence grades](#evidence-grades) · [Model boundary](#model-boundary-live-replay-recording) · [Quick start](#quick-start) · [Snapshot mode](#try-it-without-competitor-urls-snapshot-mode) · [Tests](#tests) · [Docs](#documentation) · [Layout](#repository-layout) · [Limits](#limits-worth-knowing)
 
 ## Why FactCard
 
@@ -51,6 +51,31 @@ flowchart LR
 ```
 
 <sub>Yellow = a local model proposes. Blue = deterministic code. Green = a human decides.</sub>
+
+## Evaluate it in five minutes (no model, no cost)
+
+You do not need Ollama, a GPU or any account to see the review, approval and export flow. **Snapshot + replay** feeds a recorded model run through the same validators, approval gate and export code as a live run.
+
+1. Start the backend and frontend (steps 2 and 3 of [Quick start](#quick-start); skip the Ollama step).
+2. On the setup page choose **Replay a captured snapshot**, pick the bundled synthetic snapshot, and under *Model output* choose **Replay a recorded model run**. The product details are filled in and locked to the recording.
+3. Open the evidence, conflicts and battlecard pages. Every competitor claim shows its verbatim quote and source. The recording deliberately contains one fabricated quote and one non-existent source; the validators quarantine both.
+4. Try to export before approving: the server refuses it (HTTP 403, `EXPORT_LOCKED`). Then review claims, confirm the three checklist items, approve, and export Markdown, PDF or JSON.
+
+What this path does **not** show: the pages and model responses are invented and scripted (every screen says so), the time-saved report reads "Not measured: replayed recording", and a **challenge is unavailable** because it needs a model (the API answers `409 REPLAY_HAS_NO_RESPONSE_FOR_CHALLENGE`). To see a challenge and real inference, run the live path below with Ollama.
+
+## What a founder challenge does, and does not do
+
+A challenge is how the founder pushes back on an analysis before approving it. It is allowed once an analysis exists and the run is awaiting review, approved or rejected (or failed after a battlecard was produced).
+
+| | |
+|---|---|
+| **Input** | Free text (up to 4,000 characters), optionally about one claim. Kinds: *challenge interpretation*, *context mismatch*, *founder context*, *natural language*, *apply review decisions*. |
+| **Effect** | Any existing approval is invalidated. The run creates **revision N+1**: the Auditor and the Synthesizer run again with the challenge as trusted founder context. The earlier revision is kept and can be compared; an audit event records the challenge. |
+| **Reused, not redone** | Collection, extraction and claim extraction are reused from the previous revision. **No new pages are fetched and no claims are re-extracted.** |
+| **Cannot do** | A challenge is context about priorities, not evidence. It cannot create a fact about a competitor: factual battlecard items still need a verified claim. |
+| **Needs** | A live local model. A replayed project refuses a challenge unless its recording contains that revision's calls. |
+
+After a challenge the founder must review and approve the new revision; the old approval does not carry over.
 
 ## Architecture
 
@@ -254,7 +279,7 @@ erDiagram
 
 ## Quick start
 
-**Prerequisites:** Python 3.11+, Node.js, and [Ollama](https://ollama.com).
+**Prerequisites:** Python 3.11, Node.js 22+ with npm, and [Ollama](https://ollama.com) (about 4.7 GB for the model, about 6 GB RAM while loaded). Ollama is only needed for live inference; the [five-minute path](#evaluate-it-in-five-minutes-no-model-no-cost) works without it.
 
 ```bash
 # 1. model runtime
@@ -274,7 +299,7 @@ BACKEND_URL=http://127.0.0.1:8000 npm run dev          # open http://localhost:3
 
 * Docker: [docs/DOCKER_DEPLOYMENT.md](docs/DOCKER_DEPLOYMENT.md) (host-managed or bundled Ollama). **Not yet built or started on the development machine**; see its status table.
 * Non-Docker setup and troubleshooting: [docs/DEPLOYMENT.md](docs/DEPLOYMENT.md).
-* CPU inference is slow; a full live run over a handful of pages can take a long time without a GPU.
+* **Live inference on a CPU is slow.** Measured on a CPU-only machine (about 19.7 GB RAM) with Qwen2.5-7B-Instruct: 43 minutes for a first run in which 2 of 6 extraction batches failed (partial), and 106 minutes for a complete 29-chunk run (about 1.75 completion tokens per second). Those runs used real third-party pages that are not distributed, so they cannot be reproduced from a clone. See [AI disclosure](docs/AI_DISCLOSURE.md).
 
 ## Try it without competitor URLs: snapshot mode
 
@@ -336,8 +361,14 @@ docs/            all documentation
 
 ## Limits worth knowing
 
-* **Single user, no authentication.** Bind to localhost; do not expose it to the internet as-is.
-* **CPU inference is slow.** A GPU helps a lot.
-* **A challenge re-runs the auditor and synthesizer** on existing claims. It does not re-extract claims or fetch new pages.
-* **JavaScript-only pages** are not rendered; use paste or upload for them.
-* Tests ran on Windows with Chromium only; Linux and macOS were not exercised, and Docker images were never built on the development machine.
+* **Single user, no authentication.** Bind to localhost; do not expose it to the internet as-is. No public deployment exists or is claimed.
+* **CPU inference is slow** (measured figures in [Quick start](#quick-start)). A GPU supported by Ollama helps a lot.
+* **A challenge re-runs the auditor and synthesizer** on existing claims. It does not re-extract claims or fetch new pages, and it needs a live model ([details](#what-a-founder-challenge-does-and-does-not-do)).
+* **JavaScript-only pages are not rendered.** The fetcher reads static HTML. If a page yields fewer than 200 characters of readable text, the source is marked `PARTIAL` with `NO_READABLE_TEXT` and the founder is told to paste the text. Because that check is a length threshold, a page whose static HTML holds only navigation or boilerplate above that length is accepted as readable even though its real content is missing, so check the extracted text of important pages. Alternatives: **paste** the page text, or **upload** a `.txt`, `.md`, `.html` or `.htm` file (up to 1 MB). Such sources are labelled `MANUAL_PASTE` or `UPLOAD`. Only English pages were tested.
+* **Model quality is limited.** A 7B model can mislabel and misread; validators catch fabricated quotes, not every semantic error. On the complete real run, 34 of 50 verified claims were labelled `PRICE` without an amount and were downgraded, leaving a thin battlecard. See [AI disclosure](docs/AI_DISCLOSURE.md).
+* **Tested on Windows only** (Chromium for the browser tests); Linux and macOS were not exercised. **Docker images were never built and containers never started** on the development machine; the Compose file is statically valid only.
+* **Measurements behind some documentation are not reproducible from a clone**, because the real-page snapshot and recordings are withheld ([fixtures](docs/FIXTURES.md)).
+
+## Built with
+
+Declared third-party components (see `services/api/requirements.txt` and `apps/web/package.json` for exact versions): [Ollama](https://ollama.com) and the open-weight Qwen2.5-7B-Instruct model (runtime AI); FastAPI, Pydantic, SQLAlchemy, SQLite, httpx, BeautifulSoup4, trafilatura and fpdf2 (backend); Next.js, React, Tailwind CSS, Vitest, Testing Library and Playwright (frontend and tests). AI-assisted development is declared in [AI disclosure](docs/AI_DISCLOSURE.md#development-time-ai-assistance).

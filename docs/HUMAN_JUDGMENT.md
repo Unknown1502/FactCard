@@ -21,6 +21,20 @@ FactCard prepares evidence and structured options. The founder decides. This is 
 
 Replayed model output goes through exactly the same checkpoints: replay changes where the model's words come from, not who decides.
 
+## Exact scope of a challenge
+A challenge (`POST /research-runs/{id}/challenges`) is allowed once an analysis exists and the run is `REVIEW_REQUIRED`, `APPROVED`, `REJECTED`, or `FAILED` with a battlecard already produced. It takes free text (up to 4,000 characters), optionally tied to one claim, of one of five kinds: `CHALLENGE_INTERPRETATION`, `CONTEXT_MISMATCH`, `FOUNDER_CONTEXT`, `NATURAL_LANGUAGE`, `APPLY_REVIEW`.
+
+**What it does.**
+- Invalidates any existing approval and records a `CHALLENGE_SUBMITTED` audit event with the original revision and its content hash.
+- If it names a claim: `CHALLENGE_INTERPRETATION` marks that claim `CHALLENGED`; `CONTEXT_MISMATCH` marks it `CONTEXT_MISMATCH` and, unless the claim was already excluded, flags the analysis as stale.
+- Creates revision N+1 by re-running **Agent 2 (Auditor) and Agent 3 (Synthesizer)** with the challenge passed as trusted founder context. The earlier revision is kept and can be compared.
+- The new revision must be reviewed and approved again.
+
+**What it does not do.**
+- It does **not** fetch new pages, re-run source collection or content extraction, or re-run Agent 1: claims and evidence are reused from the earlier revision (the stages are recorded as "Reused from revision N").
+- It cannot establish a fact about a competitor. The prompts say so, and the battlecard validator still requires every competitor-side factual item to cite a verified claim. Challenge text is the founder's own words, so it can be quoted as a `founder_fact` for an *our-side* item.
+- It does not run without a model. A `LIVE` project needs Ollama reachable with the model available; a `REPLAY` project is refused with `409 REPLAY_HAS_NO_RESPONSE_FOR_CHALLENGE` unless its recording contains that revision's calls (the bundled synthetic recordings do not).
+
 ## What invalidates an approval
 - A new challenge or revision.
 - Changing any claim's review status after approval (the run drops back to `REVIEW_REQUIRED`).

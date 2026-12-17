@@ -2,7 +2,7 @@
 
 Statuses: NOT_STARTED · IN_PROGRESS · BLOCKED · COMPLETED · VERIFIED (acceptance tests pass).
 Evidence levels (see [TEST_RESULTS.md](TEST_RESULTS.md)): Verified · Tested with snapshots · Tested with live inference · Implemented, not tested · Blocked by environment.
-Last updated 2026-12-17 (public-release pass: synthetic fixtures, rewritten unpushed baseline; see RELEASE_AUDIT.md section 6).
+Last updated 2026-12-17 (public-release pass: synthetic fixtures; the baseline was rewritten as a sanitized root commit and pushed to GitHub the same day; see RELEASE_AUDIT.md section 6).
 
 ## Milestones of the original build
 

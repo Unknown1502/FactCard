@@ -29,4 +29,24 @@ for the public URLs the founder entered (robots.txt honoured, identified by a `F
 - A 7B model on CPU can miss claims or mislabel nuance. Deterministic validators catch fabricated citations, not every misreading — hence the human review.
 - JavaScript-rendered pages may extract poorly; paste or upload text instead (labelled `MANUAL_PASTE`/`UPLOAD`).
 - Only English pages are tested.
-- A challenge re-runs Agents 2 and 3 on existing claims; it does not collect new sources or re-extract claims.
+- A challenge re-runs Agents 2 and 3 on existing claims; it does not collect new sources or re-extract claims, and it needs a live model.
+- Single user, no authentication: run it on localhost only.
+
+## Bias
+**No bias evaluation was run**, and none is claimed. These are the known sources of bias, listed so a reader can weigh the output:
+
+| Source | How it can distort the result | What the product does about it |
+|---|---|---|
+| Vendor self-description | Competitor pricing, product and docs pages are the vendor's own marketing, so claims lean favourable to the vendor and can be stale or region-specific. | Evidence is labelled by grade; stale sources are flagged `OUTDATED_SOURCE`; missing dates show "date unknown"; conflicts stay visible. |
+| Source selection | The founder chooses the URLs and scope. A page that was not entered is absent from the analysis. | Coverage is recorded; unanalysed chunks make the run `PARTIAL`, shown everywhere and needing explicit acknowledgement. |
+| Language | Only English pages were tested. Other languages may extract and be judged worse. | Not mitigated. |
+| Model | A 7B model carries its own biases and skews. Observed: on one complete run it labelled 34 of 50 verified claims `PRICE` although most stated no amount; on another it credited a competitor's features to the founder's product. | Deterministic downgrades; `founder_fact` rule; unverified-summary labelling; claim-by-claim human acceptance. |
+| Founder framing | The positioning hypothesis can pull the analysis toward the answer the founder wants. | The Auditor tests the hypothesis against evidence and can report it as not supported; the founder's challenges count as context, never as evidence about the competitor. |
+
+These measures reduce bias exposure; they do not remove it, which is why approval is a human decision.
+
+## Failure cases observed
+- Fabricated or unlocatable quotations and non-existent sources were produced by the model and quarantined: 5 claims in the first real run and 7 in the second (see [AI_DISCLOSURE.md](AI_DISCLOSURE.md)).
+- Two of six extraction batches failed at model load (out of memory) in the first real run; it was marked `PARTIAL`. Retry and backoff were added afterwards; the retry path has not been seen rescuing a real memory failure.
+- Semantic errors that validators cannot catch (misattribution, over-generalising a limitation) were observed in the first real run.
+- Pages that need JavaScript can extract little or nothing, or only boilerplate.
