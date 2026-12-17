@@ -1,0 +1,57 @@
+# secrets / local config
+.env
+.env.*
+!.env.example
+# python
+__pycache__/
+*.pyc
+.pytest_cache/
+.venv/
+venv/
+# node
+node_modules/
+.next/
+apps/web/tsconfig.tsbuildinfo
+# data
+*.db
+*.db-journal
+*.db-wal
+*.db-shm
+data/
+# tooling
+.aqg/
+.DS_Store
+
+# test / tooling output
+apps/web/test-results/
+apps/web/playwright-report/
+apps/web/blob-report/
+apps/web/.playwright*/
+.playwright*/
+coverage/
+.coverage
+htmlcov/
+*.log
+logs/
+tmp/
+# Private, local-only material that must never be published
+# Real recordings of third-party pages (Plausible) and the model runs made on them: redistribution rights are not established. Regenerate or re-record locally.
+/fixtures/plausible-analytics/
+# The original starter kit (outdated, superseded by docs/)
+/factcard_build_kit/
+# Code-construction evidence ledgers
+/.aqg/
+# diagnostics from failed recordings (never committed; a fixture is only ever written by a successful run)
+fixtures/**/*.failed.json
+# editors / OS
+.vscode/
+.idea/
+Thumbs.db
+# python envs and caches
+.mypy_cache/
+.ruff_cache/
+*.egg-info/
+# local model files must never enter the repository
+*.gguf
+*.safetensors
+*.bin

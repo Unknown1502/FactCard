@@ -1,0 +1,76 @@
+# FactCard: web (Next.js) + api (FastAPI/SQLite) + a LOCAL open-weight model served by Ollama. No hosted AI API is used.
+#
+# Two supported topologies (see docs/DOCKER_DEPLOYMENT.md):
+#
+#   A. DEFAULT - Ollama runs on the HOST (the model you already pulled is reused, nothing is downloaded twice):
+#        docker compose up --build
+#      The api container reaches it at OLLAMA_BASE_URL (default http://host.docker.internal:11434).
+#
+#   B. Ollama runs in a container (self-contained; downloads the model into a volume once):
+#        OLLAMA_BASE_URL=http://ollama:11434 docker compose --profile bundled-ollama up --build
+#        docker compose --profile bundled-ollama run --rm ollama-pull        # first time only, ~4.7 GB
+#
+# Security: published ports are bound to 127.0.0.1 only. Ollama is never published by this file.
+name: factcard
+
+services:
+  api:
+    build:
+      context: .
+      dockerfile: services/api/Dockerfile
+    environment:
+      # "localhost" inside a container is the container itself, never the host: the endpoint must be explicit.
+      OLLAMA_BASE_URL: ${OLLAMA_BASE_URL:-http://host.docker.internal:11434}
+      OLLAMA_MODEL: ${OLLAMA_MODEL:-qwen2.5:7b-instruct}
+      OLLAMA_TIMEOUT_SECONDS: ${OLLAMA_TIMEOUT_SECONDS:-1800}
+      FRONTEND_ORIGIN: http://localhost:3000
+    extra_hosts:
+      - "host.docker.internal:host-gateway"   # no-op on Docker Desktop (already defined); required on Linux engines
+    volumes:
+      - factcard-data:/srv/data               # SQLite database; survives `down` and restarts
+    ports:
+      - "127.0.0.1:8000:8000"
+    restart: unless-stopped
+
+  web:
+    build:
+      context: .
+      dockerfile: apps/web/Dockerfile
+    environment:
+      BACKEND_URL: http://api:8000
+    ports:
+      - "127.0.0.1:3000:3000"
+    depends_on:
+      api:
+        condition: service_healthy            # the api image defines the HEALTHCHECK
+    restart: unless-stopped
+
+  # ---- optional: Ollama inside Docker (topology B). Not started unless the profile is selected. ----
+  ollama:
+    image: ollama/ollama:latest
+    profiles: ["bundled-ollama"]
+    volumes:
+      # Named volume by default. To REUSE models already on this machine instead of downloading again, set
+      # OLLAMA_MODELS_SOURCE to the host's Ollama folder, e.g. C:/Users/<you>/.ollama (see docs/DOCKER_DEPLOYMENT.md).
+      - ${OLLAMA_MODELS_SOURCE:-ollama-models}:/root/.ollama
+    healthcheck:
+      test: ["CMD", "ollama", "list"]
+      interval: 10s
+      timeout: 5s
+      retries: 10
+    restart: unless-stopped                   # no `ports:` on purpose: only other containers can reach it
+
+  ollama-pull:
+    image: ollama/ollama:latest
+    profiles: ["bundled-ollama"]
+    depends_on:
+      ollama:
+        condition: service_healthy
+    environment:
+      OLLAMA_HOST: http://ollama:11434
+    entrypoint: ["ollama", "pull", "${OLLAMA_MODEL:-qwen2.5:7b-instruct}"]
+    restart: "no"
+
+volumes:
+  ollama-models:
+  factcard-data:

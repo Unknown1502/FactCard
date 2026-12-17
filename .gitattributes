@@ -1,0 +1,6 @@
+# Normalise line endings generally...
+* text=auto
+Dockerfile text eol=lf
+*.sh text eol=lf
+# ...but fixtures are hash-verified (source text, replay content): git must never rewrite their bytes. Keep this AFTER `* text=auto`: the last match wins.
+fixtures/** -text

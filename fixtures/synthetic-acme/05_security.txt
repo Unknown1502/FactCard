@@ -1,0 +1,19 @@
+Acme Analytics security overview
+SYNTHETIC EXAMPLE PAGE. Acme Analytics is an invented company and this text was written for FactCard's tests and demos. It is not real research and says nothing about any real product.
+This page summarises the security practices of the fictional Acme Analytics service. Nothing here describes a real organisation.
+Encryption
+Data is encrypted in transit with modern transport security and encrypted at rest with keys that are rotated on a schedule. Backups are encrypted with a separate key.
+Access
+Staff access to customer data requires approval and is logged. Customers can ask for the access log of their own workspace by contacting support.
+Compliance
+The service describes itself as designed to support privacy regulations. The page does not state that it holds any certification, and it does not publish an audit report.
+Data requests
+Customers can export or delete their data from the workspace settings. A deletion request is completed within thirty days and a confirmation is sent to the workspace owner.
+Sub-processors
+A list of sub-processors is available on request from the support team. The list is not published on this page.
+Incident response
+The team states that customers are told about a data incident without undue delay. No target response time is given on this page.
+Vulnerability reports
+Security researchers can send reports to a dedicated mailbox. The page does not describe a bounty programme.
+Availability
+The page does not publish an uptime target or a status page address. Customers who need one are advised to ask the sales team.

@@ -1,0 +1,27 @@
+@import "@fontsource-variable/schibsted-grotesk";
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html { background: #EBEFF3; color: #14202C; font-feature-settings: "ss01"; -webkit-font-smoothing: antialiased; }
+  body { font-family: "Schibsted Grotesk Variable", ui-sans-serif, system-ui, sans-serif; line-height: 1.5; }
+  :focus-visible { outline: 3px solid #2338C4; outline-offset: 2px; border-radius: 4px; }
+  ::selection { background: #E6E9FA; }
+  h1, h2, h3 { letter-spacing: -0.015em; text-wrap: balance; }
+  p { text-wrap: pretty; }
+}
+@layer components {
+  .btn { @apply inline-flex items-center justify-center gap-2 rounded-md px-4 py-2 text-sm font-semibold transition-colors disabled:cursor-not-allowed disabled:opacity-50; }
+  .btn-primary { @apply btn bg-action text-white hover:bg-action-dark; }
+  .btn-secondary { @apply btn border border-rule bg-surface text-ink hover:border-slate; }
+  .btn-quiet { @apply btn px-2.5 py-1.5 text-slate hover:bg-wash hover:text-ink; }
+  .btn-danger { @apply btn border border-conflict/40 bg-surface text-conflict hover:bg-conflict/5; }
+  .input { @apply w-full rounded-md border border-rule bg-surface px-3 py-2 text-[15px] text-ink placeholder:text-slate/70 focus:border-action; }
+  .label { @apply mb-1 block text-sm font-semibold text-ink; }
+  .hint { @apply mt-1 text-[13px] text-slate; }
+  .sheet { @apply rounded-lg border border-rule bg-surface; }
+}
+@media (prefers-reduced-motion: reduce) { * { animation-duration: .001ms !important; transition-duration: .001ms !important; } }
+@keyframes ledger-sweep { from { background-position: 0 0; } to { background-position: 28px 0; } }
+.indeterminate { background-image: repeating-linear-gradient(-45deg, #2338C4 0 6px, #E6E9FA 6px 14px); background-size: 28px 100%; animation: ledger-sweep .9s linear infinite; }

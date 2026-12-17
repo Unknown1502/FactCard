@@ -1,0 +1,10 @@
+**/node_modules
+**/.next
+**/__pycache__
+**/.pytest_cache
+**/*.db
+.env
+.git
+factcard_build_kit
+fixtures/plausible-analytics
+.aqg

@@ -1,0 +1,20 @@
+Acme Analytics documentation: plan limits
+SYNTHETIC EXAMPLE PAGE. Acme Analytics is an invented company and this text was written for FactCard's tests and demos. It is not real research and says nothing about any real product.
+This page lists the limits that apply to each plan so that administrators can plan their workspace structure ahead of time.
+Workspace limits
+Projects are limited to 10 per workspace on the Pro plan.
+The Starter plan allows three projects per workspace. Enterprise workspaces are configured with the sales team and have no fixed project limit.
+Data retention
+Reports keep 24 months of history on the Pro plan. Older data is summarised and can no longer be filtered by page. Enterprise workspaces can choose a longer retention period in their contract.
+Sign in and security
+Single sign-on (SSO) is available on the Enterprise plan only.
+All plans support sign in with an email address and a password, and two factor authentication can be switched on by every user. Administrators can require two factor authentication for the whole workspace on the Pro and Enterprise plans.
+Data location
+Data is hosted in the United States region by default.
+A region selection is not offered during sign up. Customers that need a different region should contact the sales team before starting a trial so that the request can be recorded in the quote.
+Rate limits
+The collection endpoint accepts up to one thousand events per second per site. Events above that rate are dropped and counted in a diagnostic report that is visible to administrators.
+Exports
+Reports can be exported as spreadsheet files from every plan. Scheduled exports are not currently offered. This page describes the product at the time it was written for the example and may be out of date.
+Changelog
+Limits listed here were last reviewed by the synthetic example author on the date shown in the snapshot manifest. A real page would show its own review date.

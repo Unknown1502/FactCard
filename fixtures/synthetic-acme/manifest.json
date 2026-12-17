@@ -1,0 +1,81 @@
+{
+  "id": "synthetic-acme",
+  "title": "Acme Analytics (SYNTHETIC example pages, not real research)",
+  "competitor_name": "Acme Analytics (synthetic example)",
+  "description": "Invented pages for a made-up competitor, written for FactCard's tests and demos. Nothing here was captured from a website and nothing is a statement about a real company.",
+  "captured_with": "Hand-written synthetic example (scripts/build_synthetic_fixtures.py), not captured from any website",
+  "synthetic": true,
+  "sources": [
+    {
+      "url": "https://acme.test/",
+      "final_url": "https://acme.test/",
+      "title": "Acme Analytics: product overview (synthetic example page)",
+      "source_type": "PRODUCT",
+      "collected_at": "2026-12-17T00:00:00Z",
+      "published_at": null,
+      "published_at_source": null,
+      "http_status": 200,
+      "content_hash": "33682b1108a3351947f9bf1403352a9e774157e8a1de8024b8523b23c7bbac44",
+      "text_file": "01_product.txt",
+      "extractor": "hand-written (synthetic)"
+    },
+    {
+      "url": "https://acme.test/pricing",
+      "final_url": "https://acme.test/pricing",
+      "title": "Acme Analytics pricing (synthetic example page)",
+      "source_type": "PRICING",
+      "collected_at": "2026-12-17T00:00:00Z",
+      "published_at": null,
+      "published_at_source": null,
+      "http_status": 200,
+      "content_hash": "2745c223bf005e9a77a459728ca433efc18b35fff652287699ded40a8fb850d8",
+      "text_file": "02_pricing.txt",
+      "extractor": "hand-written (synthetic)"
+    },
+    {
+      "url": "https://acme.test/billing-faq",
+      "final_url": "https://acme.test/billing-faq",
+      "title": "Acme Analytics billing questions (synthetic example page)",
+      "source_type": "FAQ",
+      "collected_at": "2026-12-17T00:00:00Z",
+      "published_at": null,
+      "published_at_source": null,
+      "http_status": 200,
+      "content_hash": "10bc45644fea06feef56df44b5e083248ebd2dec48a352696b541c86284ea096",
+      "text_file": "03_billing_faq.txt",
+      "extractor": "hand-written (synthetic)"
+    },
+    {
+      "url": "https://acme.test/docs/limits",
+      "final_url": "https://acme.test/docs/limits",
+      "title": "Acme Analytics documentation: plan limits (synthetic example page)",
+      "source_type": "DOCS",
+      "collected_at": "2026-12-17T00:00:00Z",
+      "published_at": null,
+      "published_at_source": null,
+      "http_status": 200,
+      "content_hash": "385f1040d21dc3abee0d1af0dcab785a3957c5e93f0c0300d76f96a4675e9251",
+      "text_file": "04_limits_docs.txt",
+      "extractor": "hand-written (synthetic)"
+    },
+    {
+      "url": "https://acme.test/security",
+      "final_url": "https://acme.test/security",
+      "title": "Acme Analytics security overview (synthetic example page)",
+      "source_type": "OTHER",
+      "collected_at": "2026-12-17T00:00:00Z",
+      "published_at": null,
+      "published_at_source": null,
+      "http_status": 200,
+      "content_hash": "1efe1ff0415ed3d4f1af0b5823b21b72f1cd355ec9a632f5437133a2ecbde170",
+      "text_file": "05_security.txt",
+      "extractor": "hand-written (synthetic)"
+    }
+  ],
+  "suggested_founder": {
+    "product_name": "Example Analytics (fictional)",
+    "product_description": "A fictional, example founder product used only to demonstrate the workflow: a privacy-friendly web analytics tool for small marketing teams.",
+    "target_customer": "Small marketing teams at EU-based SaaS companies",
+    "positioning_hypothesis": "Our fictional product is simpler and cheaper to start with than Acme Analytics for small teams."
+  }
+}

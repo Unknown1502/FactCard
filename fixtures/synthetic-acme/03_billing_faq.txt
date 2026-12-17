@@ -1,0 +1,21 @@
+Acme Analytics billing questions
+SYNTHETIC EXAMPLE PAGE. Acme Analytics is an invented company and this text was written for FactCard's tests and demos. It is not real research and says nothing about any real product.
+This page answers common questions about invoices, renewals and cancellations for the fictional Acme Analytics service.
+Can I cancel at any time?
+You can cancel a subscription at any time from the billing settings. Access continues until the end of the paid period. Annual plans are not refunded after the first thirty days.
+Do prices include tax?
+Prices exclude value added tax and similar local taxes. Tax is calculated at checkout from the billing address and appears as a separate line on the invoice.
+What happens when a trial ends?
+When the 14 day trial ends, the workspace becomes read only. Data is kept for 30 days so that the team can choose a plan and carry on without losing reports.
+Can I pay by purchase order?
+Purchase orders are accepted for accounts with at least ten seats. The sales team issues a quote first, and the invoice follows the purchase order once it is received.
+How are seats counted?
+A seat is any person who can sign in to the workspace. People who only view a shared report link are not counted as seats, and a shared link can be opened by any number of visitors.
+Is there a free plan?
+There is no permanent free plan. The 14 day trial is the only free option offered on this page.
+Who can see invoices?
+Invoices are visible to workspace owners and to people with the billing role. The billing role cannot see report data unless it has also been given a viewer role.
+How do I get a receipt for my accountant?
+Receipts are generated automatically after every payment and are available as downloads in the billing settings. They show the legal name and address of the customer that were set when the subscription started.
+Where can I read the full terms?
+The full terms of service are linked from the footer of every page. This synthetic FAQ is a summary written for examples and is not a legal document.

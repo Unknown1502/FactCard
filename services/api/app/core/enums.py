@@ -1,0 +1,144 @@
+"""String enums shared by the DB layer, API schemas and validators."""
+from __future__ import annotations
+
+from enum import Enum
+
+
+class StrEnum(str, Enum):
+    def __str__(self) -> str:  # pragma: no cover - trivial
+        return self.value
+
+
+class RunStatus(StrEnum):
+    CREATED = "CREATED"
+    COLLECTING = "COLLECTING"
+    COLLECTION_PARTIAL = "COLLECTION_PARTIAL"
+    EVIDENCE_READY = "EVIDENCE_READY"
+    ANALYZING = "ANALYZING"
+    VALIDATING = "VALIDATING"
+    REVIEW_REQUIRED = "REVIEW_REQUIRED"
+    CHALLENGE_PENDING = "CHALLENGE_PENDING"
+    APPROVED = "APPROVED"
+    REJECTED = "REJECTED"
+    FAILED = "FAILED"
+
+
+class RunMode(StrEnum):
+    LIVE = "LIVE"
+    SNAPSHOT = "SNAPSHOT"
+
+
+class SourceType(StrEnum):
+    PRICING = "PRICING"
+    PRODUCT = "PRODUCT"
+    DOCS = "DOCS"
+    FAQ = "FAQ"
+    CHANGELOG = "CHANGELOG"
+    OTHER = "OTHER"
+
+
+class SourceOrigin(StrEnum):
+    LIVE_FETCH = "LIVE_FETCH"
+    MANUAL_PASTE = "MANUAL_PASTE"
+    UPLOAD = "UPLOAD"
+    SNAPSHOT = "SNAPSHOT"
+
+
+class FetchStatus(StrEnum):
+    PENDING = "PENDING"
+    SUCCESS = "SUCCESS"
+    PARTIAL = "PARTIAL"
+    FAILED = "FAILED"
+
+
+class ClaimCategory(StrEnum):
+    PRICE = "PRICE"
+    FEATURE = "FEATURE"
+    LIMIT = "LIMIT"
+    CONTRACT = "CONTRACT"
+    IMPLEMENTATION = "IMPLEMENTATION"
+    SECURITY = "SECURITY"
+    POSITIONING = "POSITIONING"
+    OTHER = "OTHER"
+
+
+class EpistemicStatus(StrEnum):
+    SOURCE_STATED = "SOURCE_STATED"
+    INFERENCE = "INFERENCE"
+    CONFLICT = "CONFLICT"
+    INSUFFICIENT_EVIDENCE = "INSUFFICIENT_EVIDENCE"
+    OUTDATED_SOURCE = "OUTDATED_SOURCE"
+
+
+class Confidence(StrEnum):
+    HIGH = "HIGH"
+    MEDIUM = "MEDIUM"
+    LOW = "LOW"
+
+
+class ValidationStatus(StrEnum):
+    VALID = "VALID"
+    INVALID_SOURCE = "INVALID_SOURCE"
+    INVALID_QUOTE = "INVALID_QUOTE"
+    QUARANTINED = "QUARANTINED"
+
+
+class ReviewStatus(StrEnum):
+    PENDING = "PENDING"
+    ACCEPTED = "ACCEPTED"
+    EXCLUDED = "EXCLUDED"
+    DUPLICATE = "DUPLICATE"
+    CHALLENGED = "CHALLENGED"
+    UNVERIFIED = "UNVERIFIED"
+    CONTEXT_MISMATCH = "CONTEXT_MISMATCH"
+
+
+class ChallengeKind(StrEnum):
+    CHALLENGE_INTERPRETATION = "CHALLENGE_INTERPRETATION"
+    CONTEXT_MISMATCH = "CONTEXT_MISMATCH"
+    FOUNDER_CONTEXT = "FOUNDER_CONTEXT"
+    NATURAL_LANGUAGE = "NATURAL_LANGUAGE"
+    APPLY_REVIEW = "APPLY_REVIEW"
+
+
+class ChallengeStatus(StrEnum):
+    PENDING = "PENDING"
+    APPLIED = "APPLIED"
+    FAILED = "FAILED"
+
+
+class StageName(StrEnum):
+    SOURCE_COLLECTION = "SOURCE_COLLECTION"
+    CONTENT_EXTRACTION = "CONTENT_EXTRACTION"
+    CLAIM_EXTRACTION = "CLAIM_EXTRACTION"
+    CONFLICT_ANALYSIS = "CONFLICT_ANALYSIS"
+    VERIFICATION = "VERIFICATION"
+    BATTLECARD_SYNTHESIS = "BATTLECARD_SYNTHESIS"
+
+
+STAGE_ORDER = list(StageName)
+
+
+class StageStatus(StrEnum):
+    PENDING = "PENDING"
+    RUNNING = "RUNNING"
+    COMPLETED = "COMPLETED"
+    PARTIAL = "PARTIAL"  # finished, but not all selected evidence could be analysed
+    FAILED = "FAILED"
+    SKIPPED = "SKIPPED"
+
+
+class AgentName(StrEnum):
+    CLAIM_EXTRACTOR = "CLAIM_EXTRACTOR"
+    CONFLICT_AUDITOR = "CONFLICT_AUDITOR"
+    BATTLECARD_SYNTHESIZER = "BATTLECARD_SYNTHESIZER"
+
+
+class Decision(StrEnum):
+    APPROVED = "APPROVED"
+    REJECTED = "REJECTED"
+
+
+class BaselineKind(StrEnum):
+    MEASURED = "MEASURED"
+    ESTIMATED = "ESTIMATED"
